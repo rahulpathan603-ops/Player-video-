@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub Video Player</title>
+    <style>
+        body { margin: 0; background: #000; height: 100vh; display: flex; align-items: center; justify-content: center; }
+        .container { width: 100%; max-width: 800px; }
+        video { width: 100%; border: 2px solid #333; border-radius: 8px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <video id="mainPlayer" controls poster="">
+        <source src="" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+</div>
+
+<script>
+    // URL se parameters nikalne ka function
+    const urlParams = new URLSearchParams(window.location.search);
+    const videoUrl = urlParams.get('v');
+    const posterUrl = urlParams.get('p');
+
+    const player = document.getElementById('mainPlayer');
+
+    if (videoUrl) {
+        // Dropbox link ko direct link me convert karna
+        let directLink = videoUrl.replace('www.dropbox.com', 'dl.dropboxusercontent.com').replace('?dl=0', '');
+        player.src = directLink;
+    }
+
+    if (posterUrl) {
+        player.poster = posterUrl;
+    }
+</script>
+</body>
+</html>
